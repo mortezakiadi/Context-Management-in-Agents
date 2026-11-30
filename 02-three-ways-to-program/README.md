@@ -140,4 +140,4 @@ A good prompt is only the shallow end. The deep end is building everything in th
 
 ---
 
-**Previous:** [Part 1: Beyond the Prompt](../01-beyond-the-prompt/README.md) · [All parts](../README.md)
+**Previous:** [Part 1: Beyond the Prompt](../01-beyond-the-prompt/README.md) · **Next:** [Part 3: Inside the Context Window](../03-inside-the-window/README.md) · [All parts](../README.md)
