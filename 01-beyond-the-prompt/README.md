@@ -1,6 +1,6 @@
 # Beyond the Prompt
 
-Why the whole context matters more than one clever sentence, explained with pictures.
+Why everything the AI reads matters more than one clever line, shown with pictures.
 
 ![Cover](images/cover.png)
 
@@ -10,7 +10,7 @@ Why the whole context matters more than one clever sentence, explained with pict
 
 ## The big idea
 
-Prompt engineering is about writing one good instruction. Context engineering is about choosing **everything** the AI model reads on each call. For real apps, the second matters much more.
+Prompt engineering means writing one good instruction. Context engineering means choosing **everything** the AI reads each time you use it. For real apps, the second one matters much more.
 
 ---
 
@@ -18,27 +18,27 @@ Prompt engineering is about writing one good instruction. Context engineering is
 
 ![The old idea: magic words](images/magic-phrases.png)
 
-People used to collect clever phrases to make AI behave better. Some helped a little. In a real app, though, the AI needs much more than nice wording.
+People used to save clever lines to get better answers from AI. A few helped a bit. But a real app needs a lot more than nice words.
 
 ![The problem was never one sentence](images/the-real-problem.png)
 
-The real problem was everything around the instruction. That means what the model could see, what it had forgotten, and what nobody gave it.
+The trouble was all the stuff around the instruction. Things like what the AI could see, what it no longer knew, and what nobody handed it.
 
 ---
 
-## The model forgets everything
+## The AI forgets everything
 
 ![The model forgets after every call](images/model-forgets.png)
 
-An AI model has no memory between calls. Text goes in, text comes out, and then it forgets.
+An AI has no memory from one call to the next. Text goes in, an answer comes out, and then it's gone.
 
 ![How an app seems to remember](images/fake-memory.png)
 
-When a chat app "remembers" your name, it's really the app's code sending your name again with every message.
+When a chat app seems to know your name, it's really the app adding your name to every message it sends.
 
 ![If it's not in the window, it doesn't exist](images/only-what-is-in-the-window.png)
 
-The text sent on each call is called the **context window**. Anything that isn't in it, the model simply can't see.
+The text sent each time is called the **context window**. If something isn't in it, the AI can't see it.
 
 ---
 
@@ -46,11 +46,11 @@ The text sent on each call is called the **context window**. Anything that isn't
 
 ![Prompt engineering vs. context engineering](images/polish-vs-build.png)
 
-Prompt engineering is polishing one sentence. Context engineering is building the system that fills the window every time.
+Prompt engineering fixes up one sentence. Context engineering builds the system that fills the window each time.
 
 ![Six things compete for room](images/six-things.png)
 
-Six kinds of things share the window. You write one or two of them yourself. Code you build pulls in the rest.
+Six kinds of things share the window. You type one or two yourself, and your app's code adds the rest.
 
 ---
 
@@ -58,19 +58,19 @@ Six kinds of things share the window. You write one or two of them yourself. Cod
 
 ![What is a token?](images/what-is-a-token.png)
 
-Models measure text in tokens. A token is about three quarters of a word.
+AI measures text in small pieces called tokens. Most words are one or two tokens.
 
 ![Watch the window fill up](images/budget-fills-up.png)
 
-Imagine a homework-help assistant with an 8,000-token window. Instructions, tools, chat history, and help articles fill it fast.
+Picture a homework helper app with room for 8,000 tokens. Instructions, tools, old messages, and help articles use it up fast.
 
 ![The math](images/budget-math.png)
 
-Before the student asks anything new, 6,650 tokens are already used. Only 1,350 are left for the answer.
+Before the student even asks a new question, 6,650 tokens are gone. That leaves just 1,350 for the answer.
 
 ![When the window overflows](images/overflow.png)
 
-If the chat gets long, the window overflows. The call can fail, or worse, part of the context gets quietly cut off.
+If the chat gets long, the window gets too full. Then the call fails, or worse, some of the text gets cut off without any warning.
 
 ---
 
@@ -78,11 +78,11 @@ If the chat gets long, the window overflows. The call can fail, or worse, part o
 
 ![Two ways to react](images/two-questions.png)
 
-When you get a bad answer, don't just reword the prompt. Ask what the model should see, given how little room there is.
+When you get a bad answer, don't just change the wording. Ask what the AI should see, since there's so little room.
 
 ![Choose less, but choose better](images/trim-the-window.png)
 
-Send only the tools that fit the task, summarize old messages, and keep only the documents that really answer the question.
+Send just the tools the task needs. Swap old messages for a short summary. Keep only the documents that have the answer.
 
 ---
 
@@ -90,47 +90,47 @@ Send only the tools that fit the task, summarize old messages, and keep only the
 
 ![Bigger window](images/bigger-window.png)
 
-A huge window stops you from running out of room. It brings two new problems, though.
+A huge window means you won't run out of space. But it causes two new problems.
 
 ![Cost per call](images/cost-per-call.png)
 
-You pay for every token on every call. Stuffing the window is slow and expensive.
+Every token costs money, every time. A stuffed window is slow and expensive.
 
 ![Useful facts get buried](images/signal-in-noise.png)
 
-The useful parts get lost in the clutter, and the model gets distracted.
+The useful bits get lost in all the other stuff, and the AI loses focus.
 
 ![Small and chosen beats big and stuffed](images/small-vs-stuffed.png)
 
-A bigger window just gives you more room to make this mistake. The real skill is choosing less, but choosing better.
+A larger window only gives you more space to get this wrong. The real skill is sending less, but sending the right things.
 
 ---
 
-## The four moves
+## Four ways to manage the window
 
 ![Four moves](images/four-moves.png)
 
-Almost everything you can do to the context window fits into four moves.
+Almost anything you do with the window fits one of these.
 
 ![Write context out](images/move-write.png)
 
-**Write:** save things outside the window for later.
+**Write it down:** put things in a file or store, so they don't take up space now.
 
 ![Select context in](images/move-select.png)
 
-**Select:** bring back only the pieces you need right now.
+**Pick:** bring back only the pieces that help right now.
 
 ![Compress context](images/move-compress.png)
 
-**Compress:** keep the meaning, but use fewer tokens.
+**Shorten:** keep the meaning, but use fewer tokens.
 
 ![Isolate context](images/move-isolate.png)
 
-**Isolate:** give separate jobs their own windows.
+**Keep jobs apart:** give each job its own window.
 
 ![Every technique is one of the moves](images/techniques-are-moves.png)
 
-Lots of popular techniques with fancy names are really just one of these four moves.
+Lots of methods with big names fit into one of these.
 
 ---
 
@@ -138,25 +138,25 @@ Lots of popular techniques with fancy names are really just one of these four mo
 
 ![Where the work really is](images/ten-ninety.png)
 
-Wording the prompt still matters, but it's the small part. Most of the work is choosing what goes in the window.
+Good wording still matters, but it's the small part. Most of the work is picking what goes into the window.
 
 ![Every hard question is a window question](images/design-questions.png)
 
-Questions about your AI app are really questions about the window. Is the right information in it? Is the right history in it? How much does it cost? Does it stay on track?
+Hard questions about your AI app are really about the window. Does it have the right facts? The right history? How much does it cost? Does it stay on track?
 
 ![The window became a place to program](images/window-is-the-new-code.png)
 
-Now that we tell computers what to do in plain language, the context window is where the programming happens. [Part 2](../02-three-ways-to-program/README.md) explains why.
+We now tell computers what to do in plain words, so the window is where the programming happens. [Part 2](../02-three-ways-to-program/README.md) explains why.
 
 ---
 
 ## Summary
 
-- The model forgets everything between calls. All it knows is what's in the window.
-- The window is a limited budget, measured in tokens.
-- A bigger window doesn't fix the problem. Choose less, but choose better.
-- The four moves are write, select, compress, and isolate.
-- The prompt is the small part of the job. Building the window is the big part.
+- The AI forgets everything between calls. It only knows what's in the window.
+- The window has limited space, measured in tokens.
+- A bigger window doesn't fix things. Send less, but send the right things.
+- The four ways: write it down, pick, shorten, and keep jobs apart.
+- The prompt is the small part. Filling the window well is the big part.
 
 ---
 
