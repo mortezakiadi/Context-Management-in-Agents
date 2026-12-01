@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside the Context Window | Context management in agents</title>
+<meta name="description" content="What goes into the window, and why it fills up so fast, shown with pictures. Part 3 of 5 in an illustrated series on context management in AI agents.">
+<meta property="og:title" content="Inside the Context Window">
+<meta property="og:description" content="What goes into the window, and why it fills up so fast, shown with pictures.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://mortezakiadi.github.io/Context-Management-in-Agents/03-inside-the-window/images/cover.png">
+<meta name="theme-color" content="#F5F7F9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' fill='%23FFE873' transform='rotate(-7 16 16)'/%3E%3Cpath d='M9 13h13M9 18h9' stroke='%231F2A4D' stroke-width='2' stroke-linecap='round' transform='rotate(-7 16 16)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<main>
+  <div class="wrap menu">
+    <a class="home" href="../">&larr; Context management in agents</a>
+    <nav aria-label="Parts"><a href="#summary">Summary</a><a href="https://github.com/mortezakiadi/Context-Management-in-Agents/tree/main/03-inside-the-window">Source on GitHub</a></nav>
+  </div>
+  <header class="wrap brief-hero">
+    <p class="kicker">Part 3 of 5</p>
+    <h1>Inside the Context Window</h1>
+    <svg class="underline" viewBox="0 0 400 22" aria-hidden="true"><path class="draw" pathLength="1" style="--d:.15s" d="M4 13 C 70 6, 150 17, 230 10 S 350 5, 396 11"/></svg>
+    <p class="lede">What goes into the window, and why it fills up so fast, shown with pictures.</p>
+    <ul class="parts-bar" aria-label="All parts"><li><a href="../01-beyond-the-prompt/">1. Beyond the prompt</a></li><li><a href="../02-three-ways-to-program/">2. Three ways to program</a></li><li><span aria-current="page">3. Inside the window</span></li><li><a href="../04-four-ways-to-manage/">4. Four ways to manage</a></li><li><a href="../05-when-context-goes-wrong/">5. When it goes wrong</a></li></ul>
+    <div class="card cover"><img src="images/cover.png" alt="Cover" width="2400" height="1040"></div>
+  </header>
+  <section class="wrap big-idea" aria-label="The big idea"><div class="note note--yellow"><span class="note-title">The big idea</span><p>The context window has a fixed size. Six kinds of things have to share it. Any extra room you give one of them comes out of the others.</p></div></section>
+<section class="wrap chapter" id="one-long-strip" aria-labelledby="one-long-strip-h">
+  <div class="chapter-head"><span class="chapter-num">01</span><h2 id="one-long-strip-h">One long strip</h2></div>
+  <figure class="fig"><div class="card"><img src="images/looks-tidy-is-one-strip.png" alt="It looks tidy, but the AI gets one strip" width="2400" height="1120" loading="lazy" decoding="async"></div><figcaption><p>In your app, the rules, tools, and chat all live in different places. Before each call, they get joined into one long line of tokens. That line is all the AI sees.</p><p>On the left are six separate boxes: rules, task style, tool list, looked-up facts, memory, and the chat so far. That's how your app keeps them, and that's how a chat screen makes them feel. The arrow marked "join" turns them into one strip. The model never sees the boxes or the labels. It reads the strip from start to end and uses it to write its answer. The separate boxes exist only in your app.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/tape-not-cabinet.png" alt="Tape, not a filing cabinet" width="2400" height="1040" loading="lazy" decoding="async"></div><figcaption><p>So don't picture neat drawers. Picture a strip of tape of fixed length. Before every call, you choose what goes on it.</p><p>The drawers on the left are marked wrong. Drawers suggest each kind of thing has its own space that can't crowd the others. The tape on the right is marked right. It has one fixed length, and the six parts sit side by side on it. If one part gets longer, there's less tape for the rest. Everything else in this part follows from that picture.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/hard-limit.png" alt="The limit is a wall" width="2400" height="920" loading="lazy" decoding="async"></div><figcaption><p>The limit doesn't stretch. If the strip is too long, the call fails or part of it gets cut off.</p><p>The strip runs past the limit line, and the extra piece is marked "too much!". For example, a window that holds 200,000 tokens can't take 200,001. The model won't squeeze it in or read a little faster. The call is refused, or some text is quietly dropped. Something always has to be left out, so it's better if you choose what.</p></figcaption></figure>
+</section>
+<section class="wrap chapter" id="the-six-parts" aria-labelledby="the-six-parts-h">
+  <div class="chapter-head"><span class="chapter-num">02</span><h2 id="the-six-parts-h">The six parts</h2></div>
+  <figure class="fig"><div class="card"><img src="images/six-parts.png" alt="The six parts" width="2400" height="1200" loading="lazy" decoding="async"></div><figcaption><p>These are the six things that go on the tape. Most of this series is about handling each one well.</p><p>They appear on the tape roughly in this order:</p><ol><li><strong>Rules:</strong> who the agent is and how it should act. You write them once, and they're sent on every call.</li><li><strong>Task style:</strong> tone, answer format, and a few examples. Often part of the rules, but it's a separate job.</li><li><strong>Tool list:</strong> every tool the agent may use, with its name, inputs, and what it does.</li><li><strong>Looked-up facts:</strong> pieces found by search for this question. This is where RAG puts its results.</li><li><strong>Memory:</strong> things saved earlier about the person or task. They are fetched from storage, because the model keeps nothing.</li><li><strong>Chat so far:</strong> every earlier message in this session, plus the new one.</li></ol></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/tools-must-be-listed.png" alt="The AI can only use tools it can see" width="2400" height="960" loading="lazy" decoding="async"></div><figcaption><p>Tools only work if their description is in the window. If the AI can't see a tool, it doesn't know the tool exists.</p><p>On the left, the tool "renew_book" is described in the window. The description says it renews a library book and needs a book ID and a student ID. The AI can use it. On the right, "place_hold" exists in your app but isn't described in the window. To the AI it doesn't exist. So every tool you offer costs tokens on every call, whether it gets used or not.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/one-budget.png" alt="One budget, shared by all six" width="2400" height="1000" loading="lazy" decoding="async"></div><figcaption><p>All six share one budget. There's no separate room for any of them.</p><p>The six parts circle a single pile marked "1 budget of tokens". Rules, task style, tools, facts, memory, and chat all take from it. A longer rules section means less room for facts or chat. Every choice about one part is also a choice about the others.</p></figcaption></figure>
+</section>
+<section class="wrap chapter" id="a-tiny-example" aria-labelledby="a-tiny-example-h">
+  <div class="chapter-head"><span class="chapter-num">03</span><h2 id="a-tiny-example-h">A tiny example</h2></div>
+  <figure class="fig"><div class="card"><img src="images/toy-budget.png" alt="A 1,000-token window" width="2400" height="1120" loading="lazy" decoding="async"></div><figcaption><p>Picture a school library helper with a tiny 1,000-token window. The rules, tools, facts, and memory use 750 tokens before anyone even says hello.</p><p>Small numbers make the problem easy to see:</p><ul><li><strong>Rules</strong> about who it is and what it may do: 300 tokens.</li><li><strong>4 tools</strong> to search, check out, renew, and hold books: 200 tokens.</li><li><strong>2 looked-up library rules:</strong> 180 tokens.</li><li><strong>Memory:</strong> "grade 9, likes mystery books": 70 tokens.</li></ul><p>That's 300 + 200 + 180 + 70 = 750 used before the chat starts. Only 250 are left for the conversation.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/chat-hits-the-wall.png" alt="The chat runs out of room fast" width="2400" height="1200" loading="lazy" decoding="async"></div><figcaption><p>That leaves only 250 tokens for the actual chat. Four questions in, it's full.</p><p>Each question and its answer take about 70 tokens. After turn 1, 70 of the 250 are used. After turn 2, 140. After turn 3, 210. Turn 4 brings it to 280, which is past 250, so it's out of room. And the 250 has to hold both the student's questions and every reply the AI writes.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/fixed-parts-first.png" alt="The fixed parts are paid first" width="2400" height="920" loading="lazy" decoding="async"></div><figcaption><p>A real window is much bigger, but it works the same way. The fixed parts are always there, and the conversation gets whatever's left.</p><p>Rules, tools, facts, and memory are marked "always there, every call". The real conversation, where the actual work happens, gets the leftovers. A real window can be 200 times bigger, and it still looks like this. The fixed parts come off the top before anyone speaks. The chat keeps growing into what's left until something has to give.</p></figcaption></figure>
+</section>
+<section class="wrap chapter" id="fitting-isn-t-enough" aria-labelledby="fitting-isn-t-enough-h">
+  <div class="chapter-head"><span class="chapter-num">04</span><h2 id="fitting-isn-t-enough-h">Fitting isn't enough</h2></div>
+  <figure class="fig"><div class="card"><img src="images/middle-gets-missed.png" alt="Things in the middle get missed" width="2400" height="960" loading="lazy" decoding="async"></div><figcaption><p>AI notices the beginning and the ending most. An important rule stuck in the middle can still be missed.</p><p>The strip is marked "beginning", "key rule", and "ending", with the key rule in the middle. The model pays the most attention near the start and the end of a long strip and less to the middle. So the rule can be overlooked even though it technically fit. People call this being "lost in the middle". Where you put something matters, not just whether it fits.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/big-result-pushes-out.png" alt="A big tool result pushes out old messages" width="2400" height="1040" loading="lazy" decoding="async"></div><figcaption><p>A big tool result can push older messages out to make room. The AI doesn't even know what it lost.</p><p>Before, the window holds the rules, 4 tools, 2 facts, memory, and chat turns 1 and 2. Then the search tool returns a 350-token book list. There isn't room, so the oldest messages get dropped. After, the window holds the same fixed parts plus the book list, and turns 1 and 2 are gone. Nothing failed, but the AI may now be missing exactly what the student told it earlier. A token that fits isn't the same as a token that helps.</p></figcaption></figure>
+</section>
+<section class="wrap chapter" id="count-don-t-guess" aria-labelledby="count-don-t-guess-h">
+  <div class="chapter-head"><span class="chapter-num">05</span><h2 id="count-don-t-guess-h">Count, don't guess</h2></div>
+  <figure class="fig"><div class="card"><img src="images/count-tokens-in-python.png" alt="Count the tokens in Python" width="2400" height="1120" loading="lazy" decoding="async"></div><figcaption><p>A few lines of Python tell you exactly how many tokens some text uses. A rough guide is about 4 letters per token, but count for real when it matters.</p><p>Every AI model comes with a tokenizer, the tool that splits text into tokens. The code in the picture loads one and counts the tokens in "Can I renew my book?", which comes to 6. The quick estimate on the right says about 4 letters make one token, so 100 tokens is about 75 words. That's fine for a rough idea. When a budget is tight, run the count on the real text. Knowing how many tokens something uses is the first skill of context engineering.</p></figcaption></figure>
+</section>
+<section class="wrap chapter" id="bigger-isn-t-the-answer" aria-labelledby="bigger-isn-t-the-answer-h">
+  <div class="chapter-head"><span class="chapter-num">06</span><h2 id="bigger-isn-t-the-answer-h">Bigger isn't the answer</h2></div>
+  <figure class="fig"><div class="card"><img src="images/bigger-is-not-the-fix.png" alt="Why a bigger window doesn&#x27;t fix it" width="2400" height="860" loading="lazy" decoding="async"></div><figcaption><p>A bigger window costs more and is slower. Too much history can even make the answers worse. A small window with the right pieces usually wins.</p><p>Windows keep growing, and three problems stay:</p><ul><li><strong>Cost and speed:</strong> you pay for every token in and out. More tokens means slower and pricier answers on every call.</li><li><strong>It can get worse:</strong> with too much history, the AI leans on it and drifts away from what it already knows.</li><li><strong>The right stuff wins:</strong> a small window with exactly the right pieces usually beats a huge one full of noise.</li></ul><p>The limit is actually useful. It forces you to choose what really belongs.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/the-one-rule.png" alt="The one rule" width="2400" height="960" loading="lazy" decoding="async"></div><figcaption><p>Six parts, one budget. Every time you call the AI, you decide what earns a place in the window.</p><p>The picture is a seesaw. A long rules section sits on one side and pushes it down. The other side rises, marked "less room for chat". Feeding one part always starves another. The six parts aren't separate. They compete for the same space, and your job on every call is to decide between them.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/four-ways-preview.png" alt="Four ways to manage it" width="2400" height="880" loading="lazy" decoding="async"></div><figcaption><p>There are only four ways to deal with a full window. <a href="../04-four-ways-to-manage/">Part 4</a> explains them.</p><p><strong>Write it down</strong> saves things outside the window. <strong>Pick</strong> brings back only what helps. <strong>Shorten</strong> keeps the same meaning with fewer tokens. <strong>Keep apart</strong> gives each job its own window. Every method for handling a full window is one of these four.</p></figcaption></figure>
+</section>
+  <section class="wrap big-idea" id="summary" aria-labelledby="summary-h"><div class="note note--green" style="--r:1deg"><span class="note-title" id="summary-h">Summary</span><ul><li>The AI sees one long strip of tokens, and it has a hard limit.</li><li>Six parts share that strip: rules, task style, tools, looked-up facts, memory, and chat.</li><li>The fixed parts use up space first. The chat gets what's left.</li><li>Fitting in isn't the same as being noticed. The middle gets the least attention.</li><li>Count tokens with code instead of guessing.</li></ul></div></section>
+  <nav class="wrap pager" aria-label="More parts">
+<div><a class="note note--blue" style="--r:-1.5deg" href="../02-three-ways-to-program/"><span class="note-num">&larr; Part 2</span><span class="note-title">Three ways to program</span></a></div>
+<div class="next"><a class="note note--orange" style="--r:1.5deg" href="../04-four-ways-to-manage/"><span class="note-num">Part 4 &rarr;</span><span class="note-title">Four ways to manage</span><span class="note-cta">Read it</span></a></div>
+</nav>
+  <p class="wrap fine">Morteza Kiadi, 2026. All diagrams are original. <a href="https://mortezakiadi.github.io/aboutme/">More of my work</a>.</p>
+</main>
+<div class="zoom" id="zoom" role="dialog" aria-label="Diagram, full size" hidden><img alt=""></div>
+<script>
+  // Click a diagram to see it full size; click again or press Escape to close.
+  (function () {
+    var z = document.getElementById("zoom"), zi = z.querySelector("img");
+    function close() { z.classList.remove("open"); z.hidden = true; }
+    document.querySelectorAll(".fig img, .cover img").forEach(function (img) {
+      img.addEventListener("click", function () { zi.src = img.src; zi.alt = img.alt; z.hidden = false; z.classList.add("open"); });
+    });
+    z.addEventListener("click", close);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  })();
+</script>
+</body>
+</html>

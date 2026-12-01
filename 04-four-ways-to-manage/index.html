@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four Ways to Manage the Window | Context management in agents</title>
+<meta name="description" content="Write it down, pick, shorten, and keep apart, shown with pictures. Part 4 of 5 in an illustrated series on context management in AI agents.">
+<meta property="og:title" content="Four Ways to Manage the Window">
+<meta property="og:description" content="Write it down, pick, shorten, and keep apart, shown with pictures.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://mortezakiadi.github.io/Context-Management-in-Agents/04-four-ways-to-manage/images/cover.png">
+<meta name="theme-color" content="#F5F7F9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' fill='%23FFE873' transform='rotate(-7 16 16)'/%3E%3Cpath d='M9 13h13M9 18h9' stroke='%231F2A4D' stroke-width='2' stroke-linecap='round' transform='rotate(-7 16 16)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<main>
+  <div class="wrap menu">
+    <a class="home" href="../">&larr; Context management in agents</a>
+    <nav aria-label="Parts"><a href="#summary">Summary</a><a href="https://github.com/mortezakiadi/Context-Management-in-Agents/tree/main/04-four-ways-to-manage">Source on GitHub</a></nav>
+  </div>
+  <header class="wrap brief-hero">
+    <p class="kicker">Part 4 of 5</p>
+    <h1>Four Ways to Manage the Window</h1>
+    <svg class="underline" viewBox="0 0 400 22" aria-hidden="true"><path class="draw" pathLength="1" style="--d:.15s" d="M4 13 C 70 6, 150 17, 230 10 S 350 5, 396 11"/></svg>
+    <p class="lede">Write it down, pick, shorten, and keep apart, shown with pictures.</p>
+    <ul class="parts-bar" aria-label="All parts"><li><a href="../01-beyond-the-prompt/">1. Beyond the prompt</a></li><li><a href="../02-three-ways-to-program/">2. Three ways to program</a></li><li><a href="../03-inside-the-window/">3. Inside the window</a></li><li><span aria-current="page">4. Four ways to manage</span></li><li><a href="../05-when-context-goes-wrong/">5. When it goes wrong</a></li></ul>
+    <div class="card cover"><img src="images/cover.png" alt="Cover" width="2400" height="1040"></div>
+  </header>
+  <section class="wrap big-idea" aria-label="The big idea"><div class="note note--yellow"><span class="note-title">The big idea</span><p>When the window gets crowded, there are only four things you can do. Almost every technique in this series is one of them.</p></div></section>
+<section class="wrap chapter" id="a-small-workbench" aria-labelledby="a-small-workbench-h">
+  <div class="chapter-head"><span class="chapter-num">01</span><h2 id="a-small-workbench-h">A small workbench</h2></div>
+  <figure class="fig"><div class="card"><img src="images/workbench.png" alt="The window as a workbench" width="2400" height="1080" loading="lazy" decoding="async"></div><figcaption><p>Think of the window as a small workbench. Some things belong on it now. Others can wait on the shelf.</p><p>The bench is the window, and the shelf is everything outside it. Two arrows connect them: "move off" and "bring back". At any moment, some things should be close to the model and some should be put away. You can move things on and off, make them smaller, or use more than one bench. That short list is the whole toolkit.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/four-ways-two-pairs.png" alt="Four ways in two pairs" width="2400" height="1120" loading="lazy" decoding="async"></div><figcaption><p>Two ways move things on and off the bench. The other two deal with size.</p><p>The <strong>moving pair</strong> is write it down (move out) and pick (bring back in). They move things across the window's edge, off the bench and then back on. The <strong>size pair</strong> is shorten (make smaller) and keep apart (split it up). They fight the size problem by shrinking what's inside or by not piling it all into one window. Other guides may use the words write, select, compress, and isolate for these. They mean the same four things.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/why-only-four.png" alt="Why only four" width="2400" height="1040" loading="lazy" decoding="async"></div><figcaption><p>The window has one edge and one problem, which is space. That's why there are only four moves.</p><p>Across the edge there are only two directions: out and in. Against the space problem there are only two answers: shrink what's inside, or use another window. Two plus two makes four. A box of fixed size doesn't allow a fifth move. That's why the list is short and why it doesn't keep changing as new tools appear.</p></figcaption></figure>
+</section>
+<section class="wrap chapter" id="the-moving-pair" aria-labelledby="the-moving-pair-h">
+  <div class="chapter-head"><span class="chapter-num">02</span><h2 id="the-moving-pair-h">The moving pair</h2></div>
+  <figure class="fig"><div class="card"><img src="images/carrying-a-big-page.png" alt="Carrying something you rarely need" width="2400" height="1040" loading="lazy" decoding="async"></div><figcaption><p>Say a homework agent reads a long web page but only needs one date from it later. If the whole page stays in the window, you pay for it on every turn.</p><p>The page is 1,500 tokens. Each row is one turn, from turn 1 to turn 6. On every row the whole page sits in the window next to the other work, even though it isn't being used. The agent needs one date from it, and only once. Do the same with every page and every tool result, and the window fills with things nobody is reading.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/write-it-down.png" alt="Write it down" width="2400" height="1000" loading="lazy" decoding="async"></div><figcaption><p><strong>Write it down:</strong> put the page in a file and leave just a short note in the window.</p><p>The page goes to a file called notes/page1.txt, where all 1,500 tokens are stored safely. The window keeps one line: "page saved to notes/page1.txt", which is about 10 tokens. That frees up about 1,490 tokens, and nothing is lost. The agent knows where the page is if it needs it.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/pick-it-back.png" alt="Pick only what you need" width="2400" height="1000" loading="lazy" decoding="async"></div><figcaption><p><strong>Pick:</strong> when the date is needed, bring back just that sentence. Search tools and memory both work this way.</p><p>When the agent needs the date, it doesn't load the whole page back. It brings back "The bridge opened in 1937." That's about 20 tokens. Picking means bringing back the part that matters, not everything that was saved. Search tools (RAG) do this with documents. Memory does the same with things the agent saved about earlier work.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/pay-once-not-always.png" alt="Pay a little, only when you need it" width="2400" height="1000" loading="lazy" decoding="async"></div><figcaption><p>Together, these two turn a big cost on every turn into a tiny one.</p><p>The top row carries the whole page on all six turns: 6 × 1,500 = 9,000 tokens. The bottom row writes the page down and picks back only the date: about 80 tokens in total. Writing it down lets you delay the cost. Picking lets you pay it in small pieces, only when it's useful. That's more than a hundred times less for the same answer.</p></figcaption></figure>
+</section>
+<section class="wrap chapter" id="the-size-pair" aria-labelledby="the-size-pair-h">
+  <div class="chapter-head"><span class="chapter-num">03</span><h2 id="the-size-pair-h">The size pair</h2></div>
+  <figure class="fig"><div class="card"><img src="images/shorten-the-chat.png" alt="Shorten what you must keep" width="2400" height="1040" loading="lazy" decoding="async"></div><figcaption><p><strong>Shorten:</strong> a long chat holds only a few things that really matter. Swap it for a short summary and keep the last couple of messages.</p><p>The chat has grown to 6,000 tokens. What really matters fits in a summary of about 500: "Goal: essay on bridges. Sources found: 3. Decided: focus on the 1930s. Still to do: conclusion." The last 2 messages stay word for word, so the current back-and-forth isn't lost. The same works for tools. Keep the 3 useful fields from a result, not 2,500 tokens of raw data.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/shortening-can-lose-things.png" alt="Shortening can lose details" width="2400" height="960" loading="lazy" decoding="async"></div><figcaption><p>Be careful. A summary always leaves something out. Make sure it's not the part that matters.</p><p>The full chat says "use any source you like, but NOT Wikipedia, the teacher said so". The bad summary says only "Use any source." The warning is gone, so the agent uses Wikipedia, and it does so with confidence. Shortening always trades detail for space. Only cut what you can live without, and check that warnings and limits survive.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/keep-jobs-apart.png" alt="Keep jobs apart" width="2400" height="1040" loading="lazy" decoding="async"></div><figcaption><p><strong>Keep apart:</strong> don't build one giant window. Give each job its own clean window, and send back only the results.</p><p>The main agent hands out two jobs: finding sources and checking the facts. Each one runs in its own window. The source finder fills its window with search results, and the fact checker fills its own with whatever it checks. Neither sees the other's mess. When they finish, only short results come back to the main agent, not everything they read on the way.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/shorten-or-split.png" alt="Shorten or split?" width="2400" height="1000" loading="lazy" decoding="async"></div><figcaption><p>If there's too much in one window, shorten it. If two jobs don't belong together, keep them apart.</p><p>People often mix these two up, so the picture gives a simple test. If the problem sounds like "There's too much stuff in here", shorten. Same job, fewer tokens. If it sounds like "These two jobs don't belong together", keep them apart. Different jobs, separate windows. Shortening works inside one window, and keeping apart works across windows.</p></figcaption></figure>
+</section>
+<section class="wrap chapter" id="choosing-the-right-way" aria-labelledby="choosing-the-right-way-h">
+  <div class="chapter-head"><span class="chapter-num">04</span><h2 id="choosing-the-right-way-h">Choosing the right way</h2></div>
+  <figure class="fig"><div class="card"><img src="images/which-way-to-use.png" alt="Which one should you use?" width="2400" height="1120" loading="lazy" decoding="async"></div><figcaption><p>Start with the problem you see, and the right way follows from it.</p><p>Each problem points to one way:</p><ul><li><strong>Not needed now, but needed later:</strong> write it down.</li><li><strong>You saved it and need a piece back:</strong> pick.</li><li><strong>You must keep it, just not all of it:</strong> shorten.</li><li><strong>Two jobs are messing up each other's window:</strong> keep apart.</li></ul><p>The four problems don't overlap, and between them they cover almost every messy window. So when something goes wrong, name the problem first. The choice of way follows.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/all-four-together.png" alt="Real agents mix all four together" width="2400" height="1280" loading="lazy" decoding="async"></div><figcaption><p>Real agents mix all four together. In this example, the window goes from about 108,000 tokens to about 17,000, and nothing useful is lost.</p><p>A coding agent is 12 turns in, with a 128,000-token window. Doing nothing, it holds 70k of tool results, 30k of chat, and a little more, for 108,000 tokens. Then all four ways work at once:</p><ul><li><strong>Keep apart:</strong> the test run gets its own window, so 20k of logs becomes a 400-token result.</li><li><strong>Write it down + pick:</strong> old tool results go to files, and only the 2 files needed now come back, about 5k.</li><li><strong>Shorten:</strong> 30k of chat becomes a 2.5k summary plus the last 2 messages.</li></ul><p>The result is about 17,000 tokens, six times smaller, with the same useful facts. The four ways aren't a menu where you pick one. They are four controls you turn together.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/map-of-the-series.png" alt="A map for what comes next" width="2400" height="1040" loading="lazy" decoding="async"></div><figcaption><p>Most of the later topics in this series are just one of these four ways, applied to one part of the window.</p><p>The topics fall into three groups:</p><ul><li><strong>Write it down + pick:</strong> search (RAG), embeddings, and long-term memory.</li><li><strong>Shorten:</strong> summaries, trimming old messages, and cutting tool output.</li><li><strong>Keep apart:</strong> helper agents, teams of agents, and separate windows.</li></ul><p>Tools and tool servers touch all of them. Tool results get written down, picked, and shortened. Before using any of these ways, it helps to know what a broken window looks like. <a href="../05-when-context-goes-wrong/">Part 5</a> covers that.</p></figcaption></figure>
+</section>
+  <section class="wrap big-idea" id="summary" aria-labelledby="summary-h"><div class="note note--green" style="--r:1deg"><span class="note-title" id="summary-h">Summary</span><ul><li><strong>Write it down:</strong> put it in a file or store until you need it.</li><li><strong>Pick:</strong> bring back only the part you need now.</li><li><strong>Shorten:</strong> keep the meaning, but use fewer tokens. Watch out for lost details.</li><li><strong>Keep apart:</strong> separate jobs get separate windows.</li><li>Name the problem first, then choose the way.</li></ul></div></section>
+  <nav class="wrap pager" aria-label="More parts">
+<div><a class="note note--blue" style="--r:-1.5deg" href="../03-inside-the-window/"><span class="note-num">&larr; Part 3</span><span class="note-title">Inside the window</span></a></div>
+<div class="next"><a class="note note--orange" style="--r:1.5deg" href="../05-when-context-goes-wrong/"><span class="note-num">Part 5 &rarr;</span><span class="note-title">When it goes wrong</span><span class="note-cta">Read it</span></a></div>
+</nav>
+  <p class="wrap fine">Morteza Kiadi, 2026. All diagrams are original. <a href="https://mortezakiadi.github.io/aboutme/">More of my work</a>.</p>
+</main>
+<div class="zoom" id="zoom" role="dialog" aria-label="Diagram, full size" hidden><img alt=""></div>
+<script>
+  // Click a diagram to see it full size; click again or press Escape to close.
+  (function () {
+    var z = document.getElementById("zoom"), zi = z.querySelector("img");
+    function close() { z.classList.remove("open"); z.hidden = true; }
+    document.querySelectorAll(".fig img, .cover img").forEach(function (img) {
+      img.addEventListener("click", function () { zi.src = img.src; zi.alt = img.alt; z.hidden = false; z.classList.add("open"); });
+    });
+    z.addEventListener("click", close);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  })();
+</script>
+</body>
+</html>
